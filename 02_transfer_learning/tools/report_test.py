@@ -55,8 +55,9 @@ def check():
 def run(sub, val=False):
     tag = sub.name + ("_val" if val else "")
     dst = OUT / f"{tag}.json"
-    if dst.exists() and not val:
-        sys.exit(f"이미 평가했습니다 (1회 규칙): {dst}")
+    done = [dst, CODING / "RESULT/final_test" / f"final_test_{tag}.json"]   # 1단계 결과는 01_coding 쪽에 있다
+    if not val and any(p.exists() for p in done):
+        sys.exit(f"이미 평가했습니다 (1회 규칙): {[str(p) for p in done if p.exists()]}")
     spec = importlib.util.spec_from_file_location("sub_model", sub / "model.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
