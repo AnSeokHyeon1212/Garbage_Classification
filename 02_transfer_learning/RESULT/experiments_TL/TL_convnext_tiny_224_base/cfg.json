@@ -1,0 +1,20 @@
+{
+ "arch": "convnext_tiny",
+ "pretrained": "IMAGENET1K_V1",
+ "img_size": 224,
+ "cache": 256,
+ "resize": "squash",
+ "aug": [],
+ "train_data": "mix2",
+ "batch": 64,
+ "head_epochs": 0,
+ "head_lr": 0.001,
+ "ft_epochs": 33,
+ "lr": 0.001,
+ "weight_decay": 0.01,
+ "scheduler": "none",
+ "label_smoothing": 0.0,
+ "seed": 42,
+ "select": "last",
+ "norm": "imagenet"
+}

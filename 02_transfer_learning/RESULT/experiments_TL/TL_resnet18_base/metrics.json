@@ -1,0 +1,62 @@
+{
+ "val": 0.8556080790717662,
+ "val_ext": 0.821285140562249,
+ "val_hard": 0.4674457429048414,
+ "val_avg": 0.7147796541796189,
+ "per_class_val": {
+  "battery": 0.6408450704225352,
+  "biological": 0.8986486486486487,
+  "brown-glass": 0.8351648351648352,
+  "cardboard": 0.9097744360902256,
+  "clothes": 0.9261576971214017,
+  "green-glass": 0.968421052631579,
+  "metal": 0.8189655172413793,
+  "paper": 0.8343949044585988,
+  "plastic": 0.7751937984496124,
+  "shoes": 0.831081081081081,
+  "trash": 0.7047619047619048,
+  "white-glass": 0.7931034482758621
+ },
+ "by_corruption": {
+  "blur": 0.47869674185463656,
+  "dark": 0.15594059405940594,
+  "glare": 0.7746835443037975
+ },
+ "val_ext_by_source": {
+  "aihub": 0.8888888888888888,
+  "realwaste": 0.7655677655677655
+ },
+ "aihub_metal_as_glass_battery": 0.16,
+ "per_class_val_ext": {
+  "battery": 0.98,
+  "biological": 0.7551020408163265,
+  "brown-glass": 0.9,
+  "cardboard": 0.86,
+  "green-glass": 0.98,
+  "metal": 0.8,
+  "paper": 0.78,
+  "plastic": 0.7,
+  "trash": 0.6938775510204082,
+  "white-glass": 0.76
+ },
+ "per_class_val_hard": {
+  "battery": 0.32,
+  "biological": 0.36363636363636365,
+  "brown-glass": 0.4,
+  "cardboard": 0.77,
+  "clothes": 0.57,
+  "green-glass": 0.59,
+  "metal": 0.46,
+  "paper": 0.43,
+  "plastic": 0.63,
+  "shoes": 0.26,
+  "trash": 0.37373737373737376,
+  "white-glass": 0.44
+ },
+ "best_epoch": 33,
+ "epochs_run": 33,
+ "minutes": 41.02,
+ "params": 11182668,
+ "train_acc_last": 0.989796672828096,
+ "train_val_gap": 0.13418856716861116
+}

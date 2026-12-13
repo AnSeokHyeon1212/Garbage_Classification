@@ -1,0 +1,26 @@
+{
+ "arch": "resnet18",
+ "pretrained": "IMAGENET1K_V1",
+ "img_size": 128,
+ "cache": 192,
+ "resize": "squash",
+ "aug": [
+  "dark_blur",
+  "hflip",
+  "vflip",
+  "rot",
+  "rrc_wide"
+ ],
+ "train_data": "mix2",
+ "batch": 64,
+ "head_epochs": 3,
+ "head_lr": 0.001,
+ "ft_epochs": 30,
+ "lr": 0.0001,
+ "weight_decay": 0.0001,
+ "scheduler": "cosine",
+ "label_smoothing": 0.1,
+ "seed": 42,
+ "select": "last",
+ "norm": "norm_stats_clean.json"
+}

@@ -1,0 +1,4 @@
+[TL] ep01 head train 1.431/0.642 val 0.797 val_ext 0.578 lr 1.0e-03 (556s)
+[TL] ep02 head train 1.257/0.718 val 0.805 val_ext 0.592 lr 1.0e-03 (467s)
+[TL] ep03 head train 1.240/0.725 val 0.818 val_ext 0.641 lr 1.0e-03 (410s)
+[TL] ep04 finetune train 1.082/0.788 val 0.898 val_ext 0.821 lr 1.0e-04 (760s)
