@@ -169,9 +169,9 @@ def to_pdf():
 
 
 # 그림 폭 (Word). md는 GitHub에서도 읽도록 pandoc 문법 없이 쓰고 빌드할 때 붙인다. None = Word에서는 뺀다(10쪽 제한)
-WIDTH = {"tl_error_rate.png": "12cm", "source_examples.png": None, "preprocess_steps.png": "9cm",
-         "tl_curve_efficientnet_b3_224.png": "12cm", "tl_confusion_test.png": "9.5cm",
-         "tl_confusion_test_ext.png": "8cm", "tl_tuned_vs_base.png": "14cm"}
+WIDTH = {"tl_error_rate.png": "12cm", "source_examples.png": None, "preprocess_steps.png": None,
+         "tl_curve_efficientnet_b3_224.png": "12cm", "tl_confusion_test.png": "9cm",
+         "tl_confusion_test_ext.png": "8cm", "tl_tuned_vs_base.png": "12.5cm"}
 
 
 def to_pandoc(text):
