@@ -1,8 +1,0 @@
-model,accuracy,loss,collage_crop_upscaled_acc,independent_generation_acc,note
-f3p_s1,0.7333,0.963,,,1단계 최종
-tl_resnet18,0.8167,0.671,,,
-tl_convnext_tiny,0.9333,0.366,,,
-tl_efficientnet_b3,0.9333,0.3726,0.9286,0.9444,최종. 클래스별(/5) battery 4 biological 5 brown-glass 4 cardboard 5 clothes 4 green-glass 5 metal 5 paper 5 plastic 5 shoes 5 trash 4 white-glass 5
-tl_ensemble3,0.9167,0.3931,0.9286,0.8889,클래스별(/5) battery 4 biological 5 brown-glass 3 cardboard 5 clothes 4 green-glass 5 metal 5 paper 5 plastic 5 shoes 5 trash 4 white-glass 5
-tl_ensemble3_base,0.7333,0.9150,0.7143,0.7778,클래스별(/5) battery 3 biological 5 brown-glass 2 cardboard 5 clothes 4 green-glass 4 metal 4 paper 3 plastic 4 shoes 5 trash 2 white-glass 3
-tl_efficientnet_b3_base,0.7000,1.3838,0.6429,0.8333,튜닝 없음. 클래스별(/5) battery 4 biological 5 brown-glass 3 cardboard 5 clothes 3 green-glass 4 metal 3 paper 2 plastic 3 shoes 5 trash 3 white-glass 2

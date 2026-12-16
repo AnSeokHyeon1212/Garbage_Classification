@@ -1,7 +1,7 @@
 """쓰레기 이미지 12종 분류 — 2단계(전이학습) 제출용: torchvision EfficientNet-B3(224px) + 좌우 반전 TTA.
 
 학습: ImageNet 사전학습 efficientnet_b3에서 시작해 분류층만 3 epoch(lr 1e-3) → 전체 미세조정 30 epoch(lr 1e-4, cosine).
-      코드는 01_coding/tools/train_tl.py (efficientnet_b3 224), 결과는 Drive experiments_TL/TL_efficientnet_b3_224/
+      학습 코드는 ../notebooks/transfer_learning_colab.ipynb (MODEL="efficientnet_b3", BIG=True).
 가중치: 같은 폴더의 weights.pt = TL_efficientnet_b3_224/weights_fp16.pt (fp16 state_dict, 웹 업로드 100MB 제한 때문).
         불러올 때 float32로 되돌린다. 이 파일은 weights=None으로 같은 구조만 만든다.
 평가 서버가 호출하는 함수는 load_model, get_transform 두 개다.

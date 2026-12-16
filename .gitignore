@@ -3,6 +3,7 @@ data/
 *.pth
 !01_coding/model/final_model.pth
 *.pt
+!02_transfer_learning/final_model/weights.pt
 __pycache__/
 .ipynb_checkpoints/
 archive/
@@ -16,7 +17,4 @@ aihub/
 01_coding/RESULT/data_split/phash_cache.json
 drive_upload/
 
-# 전이학습 보고서 Word·PDF (표지에 이름·학번)
-02_transfer_learning/report/*.docx
-02_transfer_learning/report/*.pdf
 _workspace/

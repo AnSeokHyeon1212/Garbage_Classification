@@ -16,7 +16,7 @@ Kaggle 테스트 2,328장과 외부 테스트 360장은 우리가 나눈 데이�
 | 폴더 | 내용 | 보고서 |
 |---|---|---|
 | [`01_coding/`](01_coding/) | 1단계: 직접 만든 CNN. 데이터 수집·정리, 분할 목록, 학습 노트북, 실험 기록, 제출 파일 | [01_coding/REPORT.md](01_coding/REPORT.md) |
-| [`02_transfer_learning/`](02_transfer_learning/) | 2단계: 전이학습. 학습·평가 스크립트, Colab 노트북, 실험 기록, 제출 파일 | [02_transfer_learning/README.md](02_transfer_learning/README.md) |
+| [`02_transfer_learning/`](02_transfer_learning/) | 2단계: 전이학습. 보고서(md·PDF·Word), 최종 모델, Colab 노트북 | [02_transfer_learning/README.md](02_transfer_learning/README.md) |
 | [`docs/`](docs/) | 1단계 Word 보고서, 발표 자료, 작업 계획 | |
 
 데이터 분할 목록(`01_coding/RESULT/data_split/`)은 두 단계가 함께 씁니다. 사진 원본과 가중치(`.pt`, `.pth`)는 용량과 이용 조건 때문에 저장소에 없습니다.
@@ -39,12 +39,7 @@ Kaggle 테스트 2,328장과 외부 테스트 360장은 우리가 나눈 데이�
 
 ## 실행
 
-제출 폴더 하나는 `model.py`와 `weights.pt`로 이루어집니다. 평가 서버는 `model.py`의 `load_model(weights_path, device)`와 `get_transform()` 두 함수를 부릅니다. 최종 제출 폴더는 1단계 `01_coding/submission/f3p_s1/`, 2단계 `02_transfer_learning/submission/tl_efficientnet_b3/`입니다.
-
-```bash
-python 02_transfer_learning/tools/check_submission.py <제출 폴더>   # 서버와 같은 방식으로 불러 출력 모양과 외부 검증 정확도 확인
-python 02_transfer_learning/tools/report_test.py <제출 폴더>        # 테스트 1회 평가 (결과 파일이 있으면 멈춤)
-```
+제출 폴더 하나는 `model.py`와 `weights.pt`로 이루어집니다. 평가 서버는 `model.py`의 `load_model(weights_path, device)`와 `get_transform()` 두 함수를 부릅니다. 최종 제출 폴더는 1단계 `01_coding/submission/f3p_s1/`, 2단계 `02_transfer_learning/final_model/`입니다.
 
 학습은 1단계는 `01_coding/notebooks/final_model.ipynb`, 2단계는 `02_transfer_learning/notebooks/transfer_learning_colab.ipynb`를 Colab(GPU)에서 실행합니다.
 
