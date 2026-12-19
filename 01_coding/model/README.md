@@ -1,6 +1,6 @@
 # M8 모델
 
-> M8은 M 시리즈 튜닝의 결과이며, 이후 개선의 출발점이다. **최종 모델(F3+ · S1 앙상블)은 저장소 README 9절과 `01_coding/submission/f3p_s1/`** 에 있다.
+> M8은 M 시리즈 튜닝의 결과이며, 이후 개선의 출발점이다. **최종 모델(F3+ · S1 앙상블)은 `01_coding/REPORT.md`와 `01_coding/final_model/`** 에 있다.
 
 쓰레기 사진 12종 분류 모델. `torch.nn`으로 직접 만든 작은 ResNet이며 **사전학습 가중치를 쓰지 않고 처음부터 학습**했다.
 
@@ -51,14 +51,13 @@
 | 배경 의존도 bg_drop (배경을 회색으로 지울 때 떨어지는 정확도) | — | 0.122 |
 | **TEST** (Kaggle 원본, 1회 평가) | 2,328 | **0.8823** |
 | **test_ext** (외부 실사, 1회 평가) | 360 | **0.9028** |
-| 더러운 사진 추가 평가 (final_model.ipynb 12-2절) | 1,200 | **0.773** (원본 0.826 / 손상 0.720) |
+| 더러운 사진 추가 평가 (기록은 git 5dca6eb) | 1,200 | **0.773** (원본 0.826 / 손상 0.720) |
 
 ## 불러오기
 ```python
 import json, torch
 cfg = json.load(open("01_coding/model/config.json", encoding="utf-8"))
-model = SmallResNet(width=cfg["width"], hidden=tuple(cfg["hidden"]))   # 정의는 notebooks/final_model.ipynb 7절, test.ipynb에도 있음
+model = SmallResNet(width=cfg["width"], hidden=tuple(cfg["hidden"]))   # 정의는 notebooks/final_model.ipynb 7절
 model.load_state_dict(torch.load("01_coding/model/final_model.pth", map_location="cpu"))
 model.eval()
 ```
-정확도와 혼동행렬을 바로 보려면 `01_coding/notebooks/test.ipynb`를 실행한다.

@@ -3,6 +3,7 @@ data/
 *.pth
 !01_coding/model/final_model.pth
 *.pt
+!01_coding/final_model/weights.pt
 !02_transfer_learning/final_model/weights.pt
 __pycache__/
 .ipynb_checkpoints/

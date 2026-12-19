@@ -4,7 +4,7 @@
 
 ## 최종 모델 한눈에 보기
 
-> **최종 모델**: 직접 학습한 22층 CNN 2개(**F3+**, **S1**)의 확률 앙상블 + 좌우 반전 TTA. 사전학습 가중치 없음. 제출 파일 `01_coding/submission/f3p_s1/`
+> **최종 모델**: 직접 학습한 22층 CNN 2개(**F3+**, **S1**)의 확률 앙상블 + 좌우 반전 TTA. 사전학습 가중치 없음. 제출 파일 `01_coding/final_model/`
 
 ### 성능
 | 지표 | **최종 모델** | 기본 모델 M8 |
@@ -487,34 +487,31 @@ S1을 설계할 때의 모델(F3 + 좌우 반전 TTA) 기준으로 **검증과 �
 - "약한 클래스 손실 2배"와 "평균+최대 풀링" 각각의 효과는 따로 확인하지 않았다(빼고 학습한 모델과 비교하지 않음).
 - 서버 collage 정확도(71.4%)는 검증의 50% 자르기(0.819)보다 낮다. 서버 사진의 다른 차이(생성 이미지의 화풍 등)를 흉내 내지 못한 것으로 보인다(추정).
 - 강한 빛번짐·잡음에 약하고 배경에 기대는 경향은 M8에서 확인했다(2-8절). 손상 증강(N1)은 기준에 못 미쳤다.
-- paper 학습 사진은 신문·잡지 같은 글자 인쇄물이 대부분이라, 글자가 거의 없는 종이는 덜 맞힌다(검증 사진 직접 분류: 0.950 vs 0.864, `01_coding/RESULT/analysis/`).
+- paper 학습 사진은 신문·잡지 같은 글자 인쇄물이 대부분이라, 글자가 거의 없는 종이는 덜 맞힌다(검증 사진 직접 분류: 0.950 vs 0.864).
 - test_ext에는 biological·clothes·shoes 외부 사진이 없다.
 
 ## 8. 파일 찾기와 실행
 | 경로 | 내용 |
 |---|---|
-| `01_coding/notebooks/final_model.ipynb` | 분석 전 과정: 데이터 분할·통합·정리 → 전처리·증강 → 모델 → 학습 → 튜닝 → 최종 평가 (출력 포함) |
-| `01_coding/notebooks/test.ipynb` | M8로 TEST 정확도·혼동행렬만 확인 |
-| `01_coding/notebooks/final_model.ipynb` 9-2~9-5절 (README 4절) | F1·F2·F3·F3+ 이어 학습 (`RUN_FINETUNE`, `RUN_F2`, `RUN_F3`, `RUN_F3P` 스위치) |
-| `01_coding/notebooks/s1_model.ipynb` | S1 학습과 F3 · S1 앙상블 평가 |
-| `01_coding/submission/f3p_s1/model.py` | **최종 모델** 제출 파일 (앙상블·TTA·온도 포함). 가중치 `weights.pt`(77MB)는 저장소에 없음 (아래) |
-| `01_coding/submission/` 의 다른 폴더 | 이전 제출 파일: `model.py`(M8·F1), `f3/`, `f3_tta/` |
-| `01_coding/tools/evaluate_final.py` | 최종 모델 TEST 1회 평가 (결과가 있으면 다시 평가하지 않음) |
+| `01_coding/notebooks/final_model.ipynb` | 데이터 분할·통합·정리 → 전처리·증강 → 모델 → F3+ 학습(M8 → F1 → F3 → F3+, `RUN_M8`·`RUN_F1`·`RUN_F3`·`RUN_F3P` 스위치) |
+| `01_coding/notebooks/s1_model.ipynb` | S1 학습과 F3+ · S1 앙상블 평가 |
+| `01_coding/report/` | 보고서 Word·PDF |
+| `01_coding/final_model/` | **최종 모델** 제출 파일: `model.py`(앙상블·TTA·온도 포함), 가중치 `weights.pt`(77MB) |
 | `01_coding/model/` | M8 가중치 `final_model.pth`, 설정 `config.json`, 모델 설명 |
-| `01_coding/RESULT/experiments/` | 실험마다 설정(`cfg.json`)·epoch별 기록(`history.csv`)·지표(`metrics.json`). M1~M9는 `M*/`와 `ladder_m.csv`, M8 이후는 `F1/`·`F2/`·`F3/`·`F3P_30ep/`·`S1/`(잘린 사진 점수 `crop_report.csv`), 앙상블 비율은 `F3P_S1_ensemble/` |
-| `01_coding/RESULT/final_test/` | TEST 1회 평가 결과와 혼동행렬 (M8: `final_test*`, 최종 모델: `*_f3p_s1*`), 더러운 사진 평가 예측 |
 | `01_coding/RESULT/data_split/` | 학습·검증·테스트 사진 목록 CSV |
 | `01_coding/RESULT/figures/` | 이 보고서의 그림 |
-| `01_coding/tools/` | 데이터 수집·정리 스크립트 (기록용) |
+| `01_coding/tools/` | 발표 자료 생성 스크립트 |
 
-**실행**: Colab(GPU)에서 노트북을 열고 위에서부터 실행하면 Google Drive 공개 폴더에서 데이터를 받는다. 저장된 실험 결과를 읽으므로 다시 학습하지 않는다. 성능만 확인하려면 `test.ipynb`.
+**실행**: Colab(GPU)에서 노트북을 열고 위에서부터 실행하면 Google Drive 공개 폴더에서 데이터를 받는다. 학습은 1절의 스위치를 True로 바꿨을 때만 한다(`s1_model.ipynb`는 `RUN_S1`이 기본으로 켜져 있다).
 
-**최종 모델 가중치 만들기**: Drive 공개 폴더의 `experiments/F3P_30ep/best.pth`와 `experiments/S1/best.pth`를 받아 하나로 합친다.
+**정리하면서 뺀 파일**: 실험별 기록(`RESULT/experiments/`), TEST 결과 파일(`RESULT/final_test/`), 데이터 정리 스크립트(`tools/`), 이전 제출 파일은 git 기록에 있다. `git show 5dca6eb:<경로>`로 꺼낼 수 있다.
+
+**최종 모델 가중치 만들기**: `weights.pt`는 Drive 공개 폴더의 `experiments/F3P_30ep/best.pth`와 `experiments/S1/best.pth`를 하나로 합친 파일이다.
 ```python
 import torch
 w = {f"{n}.{k}": v for n, p in [("f3p", "F3P_30ep/best.pth"), ("s1", "S1/best.pth")]
      for k, v in torch.load(p, map_location="cpu", weights_only=True).items()}
-torch.save(w, "01_coding/submission/f3p_s1/weights.pt")
+torch.save(w, "01_coding/final_model/weights.pt")
 ```
 
 ---
@@ -522,4 +519,4 @@ torch.save(w, "01_coding/submission/f3p_s1/weights.pt")
 ---
 
 ## 부록. 출발 설정을 정한 사전 실험
-M 시리즈 이전에, Kaggle 원본만(학습 7,749장, 클래스당 최대 1,000장)으로 같은 방식의 튜닝 12단계를 먼저 했다(`experiments/R*`, `ladder.csv`). 여기서 모델 폭(32 → 48), cosine 학습률, 어둡게·흐림 증강을 반영했고, 학습률(1e-3 vs 3e-3)·weight decay(1e-4 vs 5e-4)·MLP 출력층·epoch 100 등은 효과가 없어 기본값을 유지했다. 이 실험에서 Kaggle 사진만 학습하면 외부 사진 정확도가 0.14~0.19에 그친다는 것을 확인했고(외부 사진을 섞은 단계는 0.77), 데이터를 모아 정리한 M 시리즈로 넘어갔다. 검증 데이터가 정리 전후로 달라 M 시리즈와 숫자를 직접 비교하지 않는다.
+M 시리즈 이전에, Kaggle 원본만(학습 7,749장, 클래스당 최대 1,000장)으로 같은 방식의 튜닝 12단계를 먼저 했다. 여기서 모델 폭(32 → 48), cosine 학습률, 어둡게·흐림 증강을 반영했고, 학습률(1e-3 vs 3e-3)·weight decay(1e-4 vs 5e-4)·MLP 출력층·epoch 100 등은 효과가 없어 기본값을 유지했다. 이 실험에서 Kaggle 사진만 학습하면 외부 사진 정확도가 0.14~0.19에 그친다는 것을 확인했고(외부 사진을 섞은 단계는 0.77), 데이터를 모아 정리한 M 시리즈로 넘어갔다. 검증 데이터가 정리 전후로 달라 M 시리즈와 숫자를 직접 비교하지 않는다.
