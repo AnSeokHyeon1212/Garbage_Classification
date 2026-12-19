@@ -17,7 +17,7 @@ Kaggle 테스트 2,328장과 외부 테스트 360장은 우리가 나눈 데이�
 |---|---|---|
 | [`01_coding/`](01_coding/) | 1단계: 직접 만든 CNN. 데이터 수집·정리, 분할 목록, 학습 노트북, 보고서(md·PDF·Word), 최종 모델 | [01_coding/REPORT.md](01_coding/REPORT.md) |
 | [`02_transfer_learning/`](02_transfer_learning/) | 2단계: 전이학습. 보고서(md·PDF·Word), 최종 모델, Colab 노트북 | [02_transfer_learning/README.md](02_transfer_learning/README.md) |
-| [`docs/`](docs/) | 발표 자료, 작업 계획 | |
+| [`prompt/`](prompt/) | 모델을 만들 때 생성형 AI(Claude Code)에 입력한 핵심 프롬프트와 그 결과로 이어진 일 | [prompt/prompt.md](prompt/prompt.md) |
 
 데이터 분할 목록(`01_coding/RESULT/data_split/`)은 두 단계가 함께 씁니다. 두 단계의 최종 모델 가중치(`final_model/weights.pt`)는 저장소에 있고, 사진 원본은 용량과 이용 조건 때문에 없습니다.
 
