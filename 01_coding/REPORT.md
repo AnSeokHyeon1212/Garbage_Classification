@@ -497,7 +497,6 @@ S1을 설계할 때의 모델(F3 + 좌우 반전 TTA) 기준으로 **검증과 �
 | `01_coding/notebooks/s1_model.ipynb` | S1 학습과 F3+ · S1 앙상블 평가 |
 | `01_coding/report/` | 보고서 Word·PDF |
 | `01_coding/final_model/` | **최종 모델** 제출 파일: `model.py`(앙상블·TTA·온도 포함), 가중치 `weights.pt`(77MB) |
-| `01_coding/model/` | M8 가중치 `final_model.pth`, 설정 `config.json`, 모델 설명 |
 | `01_coding/RESULT/data_split/` | 학습·검증·테스트 사진 목록 CSV |
 | `01_coding/RESULT/figures/` | 이 보고서의 그림 |
 
