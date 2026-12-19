@@ -500,7 +500,6 @@ S1을 설계할 때의 모델(F3 + 좌우 반전 TTA) 기준으로 **검증과 �
 | `01_coding/model/` | M8 가중치 `final_model.pth`, 설정 `config.json`, 모델 설명 |
 | `01_coding/RESULT/data_split/` | 학습·검증·테스트 사진 목록 CSV |
 | `01_coding/RESULT/figures/` | 이 보고서의 그림 |
-| `01_coding/tools/` | 발표 자료 생성 스크립트 |
 
 **실행**: Colab(GPU)에서 노트북을 열고 위에서부터 실행하면 Google Drive 공개 폴더에서 데이터를 받는다. 학습은 1절의 스위치를 True로 바꿨을 때만 한다(`s1_model.ipynb`는 `RUN_S1`이 기본으로 켜져 있다).
 
